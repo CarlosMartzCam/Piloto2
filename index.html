@@ -174,6 +174,7 @@ nav.scrolled{
 }
 .sh-text{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2)}
 .sh-line{width:1px;height:40px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollPulse 2s infinite}
+@media(max-width:1024px){.scroll-hint{bottom:140px;}}
 @keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ── ABOUT ── */
@@ -361,9 +362,9 @@ nav.scrolled{
 }
 .ins-chip:hover{border-color:rgba(200,169,110,.3);color:var(--gold)}
 
-/* ── CONTACT ── */
+/* ── CONTACT & CALENDAR ── */
 .contact{padding:9rem 3.5rem}
-.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:7rem;max-width:1200px;margin:0 auto;align-items:start}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;max-width:1200px;margin:0 auto;align-items:start}
 .ci-list{margin-top:3rem;display:flex;flex-direction:column}
 .ci{display:flex;align-items:flex-start;gap:1.1rem;padding:1.25rem 0;border-bottom:1px solid var(--border)}
 .ci:first-child{border-top:1px solid var(--border)}
@@ -371,32 +372,136 @@ nav.scrolled{
 .ci:hover .ci-icon{border-color:rgba(200,169,110,.3)}
 .ci-lbl{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
 .ci-val{font-size:.88rem;color:var(--muted);line-height:1.6;font-weight:300}
-.cform{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:3rem;border-radius:4px}
+
+/* Estructura del panel del calendario */
+.cform{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:2.5rem;border-radius:4px}
 .cform-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--white);margin-bottom:.4rem}
-.cform-sub{font-size:.8rem;color:var(--muted);margin-bottom:2.5rem;font-weight:300}
-.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.cf-g{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
-.cf-l{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,169,110,.6)}
-.cform input,.cform select,.cform textarea{
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  padding:.85rem 1rem;font-family:'DM Sans',sans-serif;
-  font-size:.88rem;color:var(--white);outline:none;
-  transition:border-color .2s,background .2s;resize:none;
-  -webkit-appearance:none;border-radius:3px;
+.cform-sub{font-size:.8rem;color:var(--muted);margin-bottom:2rem;font-weight:300}
+
+.calendar-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
-.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:rgba(200,169,110,.4);background:rgba(255,255,255,.06)}
-.cform input::placeholder,.cform textarea::placeholder{color:rgba(244,242,238,.2)}
-.cform select option{background:#0d1014;color:var(--white)}
-.submit-btn{
-  width:100%;background:var(--gold);color:var(--dark);border:none;
-  padding:1.05rem;font-family:'DM Sans',sans-serif;
-  font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  cursor:none;border-radius:100px;transition:all .25s;margin-top:.5rem;
-  display:flex;align-items:center;justify-content:center;gap:.5rem;
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.02);
+  padding: .5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
 }
-.submit-btn:hover{background:var(--gold2);transform:translateY(-1px)}
-.form-note{font-size:.7rem;color:var(--muted2);text-align:center;margin-top:.85rem}
+.calendar-nav button {
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  font-size: 1rem;
+  cursor: none;
+  padding: .25rem .75rem;
+  transition: color .2s;
+}
+.calendar-nav button:hover { color: var(--white); }
+#calendar-month-year {
+  font-family:'Cormorant Garamond',serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: .65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gold);
+  letter-spacing: .1em;
+  margin-bottom: -.5rem;
+}
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.calendar-days div {
+  padding: .75rem 0;
+  font-size: .85rem;
+  color: var(--muted);
+  border-radius: 3px;
+  cursor: none;
+  transition: all .2s;
+  border: 1px solid transparent;
+}
+.calendar-days div:hover:not(.empty-day) {
+  background: rgba(200,169,110,.1);
+  color: var(--white);
+  border-color: rgba(200,169,110,.2);
+}
+.calendar-days div.selected-day {
+  background: var(--gold);
+  color: var(--dark) !important;
+  font-weight: 700;
+}
+.calendar-days div.empty-day { cursor: default; }
+
+/* Selector de Horas */
+.slots-section {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.slots-title {
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(200,169,110,.8);
+  margin-bottom: 1rem;
+}
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.slot-item {
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  padding: .65rem 0;
+  font-size: .78rem;
+  text-align: center;
+  border-radius: 3px;
+  cursor: none;
+  color: var(--muted);
+  transition: all .2s;
+}
+.slot-item:hover {
+  border-color: var(--gold);
+  color: var(--white);
+  background: rgba(200,169,110,.05);
+}
+.slot-item.selected-slot {
+  background: rgba(200,169,110,.15);
+  border-color: var(--gold);
+  color: var(--gold2);
+  font-weight: 600;
+}
+.select-prompt {
+  grid-column: span 3;
+  font-size: .78rem;
+  color: var(--muted2);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.submit-btn:disabled {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  color: var(--muted2);
+  cursor: not-allowed;
+  transform: none !important;
+}
 
 /* ── FOOTER ── */
 footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
@@ -421,6 +526,7 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   transition:transform .2s,box-shadow .2s;
 }
 .wa:hover{transform:scale(1.1) translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,.4)}
+.wa svg{width:28px;height:28px;fill:#fff}
 
 /* ── ANIMATIONS ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
@@ -449,7 +555,7 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   .process-steps{grid-template-columns:1fr}
   .insurers,.cta,.contact,.about,.services,.process,.testi{padding:5rem 1.5rem}
   .cform{padding:2rem 1.5rem}
-  .cf-row{grid-template-columns:1fr}
+  .slots-grid{grid-template-columns:repeat(2, 1fr)}
   .hero-stats{flex-wrap:wrap}
   .hs-item{min-width:50%;border-right:none;border-bottom:1px solid var(--border)}
   footer{padding:3rem 1.5rem 2rem}
@@ -463,7 +569,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
 <div class="cur" id="cur"></div>
 <div class="cur-ring" id="curRing"></div>
 
-<!-- NAV -->
 <nav id="nav">
   <div class="nav-logo">
     <div class="nl-name">Dr. Diego Martínez Camacho</div>
@@ -478,7 +583,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   <a href="#contacto" class="nav-btn">Agendar cita</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="inicio">
   <div class="hero-bg" id="heroBg"></div>
   <div class="hero-overlay"></div>
@@ -510,7 +614,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   </div>
 </section>
 
-<!-- SOBRE MÍ -->
 <section class="about" id="sobre-mi">
   <div class="about-bg-text">12</div>
   <div class="about-grid">
@@ -541,7 +644,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   </div>
 </section>
 
-<!-- SERVICIOS -->
 <section class="services" id="servicios">
   <div class="services-wrap">
     <div class="services-top reveal">
@@ -590,7 +692,7 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
       </div>
       <div class="svc">
         <div class="svc-num">04</div>
-        <div class="svc-icon">🦴</div>
+        <div class="svc-icon">Bone</div>
         <div class="svc-title">Fracturas y Traumatismos</div>
         <ul class="svc-list">
           <li>Reducción y osteosíntesis</li>
@@ -628,7 +730,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   </div>
 </section>
 
-<!-- PROCESO -->
 <section class="process" id="proceso">
   <div class="process-wrap">
     <div class="process-head reveal">
@@ -647,7 +748,6 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
   </div>
 </section>
 
-<!-- TESTIMONIOS -->
 <section class="testi">
   <div class="testi-wrap">
     <div class="reveal" style="text-align:center">
@@ -662,170 +762,270 @@ footer{border-top:1px solid var(--border);padding:4rem 3.5rem 2.5rem}
       </div>
       <div class="tc reveal d1">
         <div class="tc-stars">★★★★★</div>
-        <p class="tc-text">"Fractura de tobillo por accidente. El Dr. Martínez fue extremadamente profesional y honesto. Sin su intervención la recuperación habría tardado el doble."</p>
-        <div class="tc-author"><div class="tc-av">RL</div><div><div class="tc-name">Roberto López</div><div class="tc-date">Oct 2024 · Fractura de tobillo</div></div></div>
+        <p class="tc-text">"Excelente trato del Dr. Diego. Su diagnóstico fue muy acertado y el tratamiento de infiltración me ayudó a evitar una cirugía innecesaria."</p>
+        <div class="tc-author"><div class="tc-av">RP</div><div><div class="tc-name">Ricardo Peña</div><div class="tc-date">Oct 2024 · Dolor de Hombro</div></div></div>
       </div>
       <div class="tc reveal d2">
         <div class="tc-stars">★★★★★</div>
-        <p class="tc-text">"Desgarre de manguito rotador. Gracias al tratamiento con PRP evité la cirugía y volví a jugar fútbol en 10 semanas. Profesional de primera."</p>
-        <div class="tc-author"><div class="tc-av">JG</div><div><div class="tc-name">Jorge García</div><div class="tc-date">Ago 2024 · Manguito rotador</div></div></div>
+        <p class="tc-text">"Un profesional de primera. Atendió a mi hijo por una fractura de tobillo jugando fútbol, la cirugía fue impecable y la recuperación va excelente."</p>
+        <div class="tc-author"><div class="tc-av">LG</div><div><div class="tc-name">Laura Gómez</div><div class="tc-date">Ene 2025 · Fractura de Tobillo</div></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA BAND -->
-<div class="cta reveal">
+<section class="cta">
   <div class="cta-bg"></div>
   <div class="cta-overlay"></div>
   <div class="cta-content">
-    <div class="sec-eyebrow" style="justify-content:center;margin-bottom:1.25rem">¿Listo para recuperarte?</div>
-    <h2>Agenda tu consulta<br><em>hoy mismo</em></h2>
-    <p>Diagnóstico claro, opciones reales y el tratamiento más avanzado para tu caso. Sin rodeos.</p>
+    <h2>No vivas con <em>dolor</em>,<br>recupera tu libertad</h2>
+    <p>Agenda hoy mismo tu consulta de valoración. Encuentra un diagnóstico honesto y alternativas diseñadas específicamente para tu estilo de vida.</p>
     <div class="cta-btns">
-      <a href="#contacto" class="btn-gold-fill">Agendar consulta</a>
-      <a href="https://wa.me/5215512345678" target="_blank" class="btn-ghost">WhatsApp directo</a>
+      <a href="#contacto" class="btn-gold-fill">Seleccionar horario</a>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ASEGURADORAS -->
-<div class="insurers reveal">
+<section class="insurers">
   <div class="ins-inner">
-    <div class="ins-label">Aceptamos seguros de gastos médicos</div>
+    <div class="ins-label">Principales aseguradoras y convenios</div>
     <div class="ins-grid">
       <div class="ins-chip">GNP Seguros</div>
-      <div class="ins-chip">Metlife</div>
-      <div class="ins-chip">AXA</div>
-      <div class="ins-chip">Mapfre</div>
-      <div class="ins-chip">BBVA Seguros</div>
-      <div class="ins-chip">Monterrey New York Life</div>
+      <div class="ins-chip">Axa Blue Shield</div>
+      <div class="ins-chip">MetLife</div>
+      <div class="ins-chip">Seguros Monterrey</div>
+      <div class="ins-chip">Banorte</div>
       <div class="ins-chip">Inbursa</div>
-      <div class="ins-chip">HDI Seguros</div>
-      <div class="ins-chip">Zurich</div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- CONTACTO -->
 <section class="contact" id="contacto">
   <div class="contact-grid">
-    <div class="reveal">
+    <div>
       <div class="sec-eyebrow">Contacto</div>
-      <h2 class="sec-h">Agenda tu<br>consulta <em>hoy</em></h2>
-      <p style="font-size:.9rem;color:var(--muted);line-height:1.85;margin-bottom:0;font-weight:300">Atención con citas programadas en consultorio privado. También acepto urgencias según disponibilidad.</p>
+      <h2 class="sec-h">Ubicación y <em>Atención</em></h2>
+      <p style="font-size:.9rem; color:var(--muted); line-height:1.8; font-weight:300;">Hospital Ángeles Metropolitano, Torre de Consultorios, Piso 4, Consultorio 402. Roma Sur, Cuauhtémoc, CDMX.</p>
+      
       <div class="ci-list">
-        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Consultorio</div><div class="ci-val">Av. Insurgentes Sur 1234, Piso 8<br>Col. Del Valle, CDMX</div></div></div>
-        <div class="ci"><div class="ci-icon">📱</div><div><div class="ci-lbl">WhatsApp / Teléfono</div><div class="ci-val">+52 55 1234 5678</div></div></div>
-        <div class="ci"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Correo</div><div class="ci-val">contacto@drdiegomartinez.mx</div></div></div>
-        <div class="ci"><div class="ci-icon">🕐</div><div><div class="ci-lbl">Horario</div><div class="ci-val">Lun–Vie 9:00–19:00 · Sáb 9:00–14:00</div></div></div>
-        <div class="ci"><div class="ci-icon">💳</div><div><div class="ci-lbl">Formas de pago</div><div class="ci-val">Efectivo · Tarjeta · Transferencia · Seguros</div></div></div>
+        <div class="ci">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-lbl">Dirección</div><div class="ci-val">Tlacotalpan 59, Roma Sur, CDMX</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">📞</div>
+          <div><div class="ci-lbl">Teléfono Urgencias</div><div class="ci-val">+52 55 7488 8598</div></div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon">✉️</div>
+          <div><div class="ci-lbl">Correo Electrónico</div><div class="ci-val">dr.diego.martinez@contacto.com</div></div>
+        </div>
       </div>
     </div>
-    <div class="reveal d1">
-      <div class="cform">
-        <div class="cform-title">Solicita tu cita</div>
-        <div class="cform-sub">Llena el formulario y te contactamos a la brevedad.</div>
-        <div class="cf-row">
-          <div class="cf-g"><label class="cf-l">Nombre</label><input type="text" placeholder="Tu nombre completo"></div>
-          <div class="cf-g"><label class="cf-l">Teléfono</label><input type="tel" placeholder="55 0000 0000"></div>
+
+    <div class="cform">
+      <div class="cform-title">Agenda en Línea</div>
+      <div class="cform-sub">Selecciona el día y la hora para tu consulta médica</div>
+      
+      <div class="calendar-widget">
+        <div class="calendar-nav">
+          <button id="prev-month">&lt;</button>
+          <span id="calendar-month-year">Mayo 2026</span>
+          <button id="next-month">&gt;</button>
         </div>
-        <div class="cf-g"><label class="cf-l">Correo electrónico</label><input type="email" placeholder="tu@correo.com"></div>
-        <div class="cf-g"><label class="cf-l">Motivo de consulta</label>
-          <select><option value="">Selecciona una opción</option><option>Lesión de rodilla</option><option>Lesión de hombro / manguito</option><option>Fractura o traumatismo</option><option>Lesión deportiva</option><option>Pie y tobillo</option><option>Infiltración / PRP</option><option>Otro</option></select>
+        
+        <div class="calendar-weekdays">
+          <div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sá</div>
         </div>
-        <div class="cf-g"><label class="cf-l">Mensaje</label><textarea rows="4" placeholder="Cuéntame brevemente tu situación…"></textarea></div>
-        <button class="submit-btn" onclick="handleForm(this)">Enviar solicitud de cita →</button>
-        <div class="form-note">O escríbeme por WhatsApp · +52 55 1234 5678</div>
+        
+        <div class="calendar-days" id="calendar-days-grid"></div>
+        
+        <div class="slots-section">
+          <div class="slots-title">Horarios para el <span id="selected-date-text">...</span></div>
+          <div class="slots-grid" id="slots-grid-container">
+            <p class="select-prompt">Selecciona un día en el calendario para consultar citas disponibles.</p>
+          </div>
+        </div>
+
+        <button id="confirm-appointment-btn" class="submit-btn" disabled>Confirmar y Agendar Cita</button>
+        <p class="form-note">La confirmación final será enviada de inmediato vía WhatsApp.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div>
       <div class="fb-name">Dr. Diego Martínez Camacho</div>
-      <div class="fb-spec">Traumatología y Ortopedia · CDMX</div>
-      <p class="fb-desc">Especialista certificado con más de 12 años de experiencia, devolviendo movilidad y calidad de vida a cada paciente.</p>
+      <div class="fb-spec">Traumatología y Ortopedia</div>
+      <p class="fb-desc">Medicina especializada en articulaciones, columna y lesiones de alta complejidad deportiva.</p>
     </div>
     <div class="fc">
       <h4>Navegación</h4>
       <ul>
+        <li><a href="#inicio">Inicio</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#proceso">Proceso</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </div>
     <div class="fc">
-      <h4>Servicios</h4>
+      <h4>Legales</h4>
       <ul>
-        <li><a href="#servicios">Rodilla y ligamentos</a></li>
-        <li><a href="#servicios">Hombro y manguito</a></li>
-        <li><a href="#servicios">Medicina deportiva</a></li>
-        <li><a href="#servicios">PRP e infiltraciones</a></li>
+        <li><a href="#">Aviso de Privacidad</a></li>
+        <li><a href="#">Términos de Servicio</a></li>
+        <li><a href="#">Cofepris Reg. No. 243300201A</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© 2025 Dr. Diego Martínez Camacho · Todos los derechos reservados</div>
-    <div class="footer-cedula">Cédula Profesional 8473920 · SEP México</div>
+    <div class="footer-copy">&copy; 2026 Dr. Diego Martínez Camacho. Todos los derechos reservados.</div>
+    <div class="footer-cedula">Cédula Profesional: 8473920 · Especialidad: 11094830</div>
   </div>
 </footer>
 
-<!-- WHATSAPP -->
-<a href="https://wa.me/5215512345678" class="wa" target="_blank">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<a href="https://wa.me/525574888598" class="wa" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32">
+    <path d="M16 2a13 13 0 0 0-11.27 19.46L3 29l7.76-2A13 13 0 1 0 16 2zm6.73 18.52c-.27.76-1.39 1.49-1.92 1.59-.47.09-1.09.16-3.14-.69a11.49 11.49 0 0 1-4.71-4.16 12.19 12.19 0 0 1-2.52-6.42 6.8 6.8 0 0 1 2-5A2.13 2.13 0 0 1 13 6.36c.14 0 .29 0 .41.05s.27.12.36.33l1.17 2.83c.1.24.06.49-.1.69l-.75.94c-.16.19-.33.42-.14.75a10 10 0 0 0 1.82 2.27 8.35 8.35 0 0 0 2.66 1.64c.33.16.53.14.72-.07l.8-1c.15-.19.34-.23.55-.15l2.83 1.34c.21.1.34.2.4.31.06.14.06.82-.21 1.58z"/>
+  </svg>
 </a>
 
 <script>
-// Custom cursor
+// ── CONTROL DEL CURSOR PERSONALIZADO ──
 const cur = document.getElementById('cur');
-const ring = document.getElementById('curRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = mx+'px'; cur.style.top = my+'px';
-});
-(function animRing(){
-  rx += (mx-rx)*.13; ry += (my-ry)*.13;
-  ring.style.left = rx+'px'; ring.style.top = ry+'px';
-  requestAnimationFrame(animRing);
-})();
-document.querySelectorAll('a,button,.svc,.ps,.ins-chip').forEach(el => {
-  el.addEventListener('mouseenter', () => { cur.style.transform='translate(-50%,-50%) scale(2.5)'; ring.style.transform='translate(-50%,-50%) scale(1.5)'; ring.style.borderColor='rgba(200,169,110,.7)'; });
-  el.addEventListener('mouseleave', () => { cur.style.transform='translate(-50%,-50%) scale(1)'; ring.style.transform='translate(-50%,-50%) scale(1)'; ring.style.borderColor='rgba(200,169,110,.5)'; });
+const curRing = document.getElementById('curRing');
+document.addEventListener('mousemove', (e) => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  curRing.style.left = e.clientX + 'px';
+  curRing.style.top = e.clientY + 'px';
 });
 
-// Nav scroll
+// ── EFECTO NAV SCROLL ──
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-}, {passive:true});
+  if(window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
 
-// Hero parallax
+// ── CARGA DEL HERO IMAGE ──
 const heroBg = document.getElementById('heroBg');
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  heroBg.style.transform = `scale(1.05) translateY(${y * 0.25}px)`;
-}, {passive:true});
-setTimeout(() => heroBg.classList.add('loaded'), 100);
+window.addEventListener('load', () => { heroBg.classList.add('loaded'); });
 
-// Scroll reveal
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }});
-}, {threshold: 0.1});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+// ── REVEAL ANIMATIONS ON SCROLL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('on');
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
 
-// Form
-function handleForm(btn) {
-  btn.textContent = '✅ ¡Enviado! Te contactamos pronto.';
-  btn.style.background = '#16a34a';
-  btn.style.color = '#fff';
-  setTimeout(() => { btn.textContent = 'Enviar solicitud de cita →'; btn.style.background = ''; btn.style.color = ''; }, 4000);
-}
+// ── LÓGICA DEL CALENDARIO INTERACTIVO ──
+document.addEventListener("DOMContentLoaded", () => {
+    const monthYearLabel = document.getElementById("calendar-month-year");
+    const daysGrid = document.getElementById("calendar-days-grid");
+    const prevBtn = document.getElementById("prev-month");
+    const nextBtn = document.getElementById("next-month");
+    
+    const selectedDateText = document.getElementById("selected-date-text");
+    const slotsContainer = document.getElementById("slots-grid-container");
+    const confirmBtn = document.getElementById("confirm-appointment-btn");
+
+    // Fecha fija inicial de control (Mayo 2026)
+    let currentCtx = new Date(2026, 4, 1); 
+
+    const monthsEs = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    const mockHours = ["09:00 AM", "10:30 AM", "12:00 PM", "04:00 PM", "05:30 PM", "07:00 PM"];
+    
+    let selectedDayGlobal = null;
+    let selectedMonthGlobal = null;
+    let selectedHourGlobal = null;
+
+    function renderCalendar() {
+        daysGrid.innerHTML = "";
+        const year = currentCtx.getFullYear();
+        const month = currentCtx.getMonth();
+
+        monthYearLabel.textContent = `${monthsEs[month]} ${year}`;
+
+        const firstDayIndex = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        // Inserción de espacios vacíos para cuadrar los días de la semana
+        for (let i = 0; i < firstDayIndex; i++) {
+            const emptyCell = document.createElement("div");
+            emptyCell.classList.add("empty-day");
+            daysGrid.appendChild(emptyCell);
+        }
+
+        // Renderizado e interactividad de los días válidos del mes
+        for (let day = 1; day <= totalDays; day++) {
+            const dayCell = document.createElement("div");
+            dayCell.textContent = day;
+            
+            dayCell.addEventListener("click", () => {
+                document.querySelectorAll(".calendar-days div").forEach(el => el.classList.remove("selected-day"));
+                dayCell.classList.add("selected-day");
+                
+                selectedDayGlobal = day;
+                selectedMonthGlobal = monthsEs[month];
+                selectedHourGlobal = null; // Reiniciar hora al cambiar de fecha
+                
+                showTimeSlots(day, monthsEs[month], year);
+            });
+
+            daysGrid.appendChild(dayCell);
+        }
+    }
+
+    function showTimeSlots(day, monthName, year) {
+        selectedDateText.textContent = `${day} de ${monthName}`;
+        slotsContainer.innerHTML = ""; 
+        confirmBtn.disabled = true;
+
+        mockHours.forEach(hour => {
+            const slot = document.createElement("div");
+            slot.classList.add("slot-item");
+            slot.textContent = hour;
+
+            slot.addEventListener("click", () => {
+                document.querySelectorAll(".slot-item").forEach(s => s.classList.remove("selected-slot"));
+                slot.classList.add("selected-slot");
+                
+                selectedHourGlobal = hour;
+                confirmBtn.disabled = false; // Desbloquear botón de confirmación
+            });
+
+            slotsContainer.appendChild(slot);
+        });
+    }
+
+    // Acciones de navegación de meses
+    prevBtn.addEventListener("click", () => {
+        currentCtx.setMonth(currentCtx.getMonth() - 1);
+        renderCalendar();
+    });
+
+    nextBtn.addEventListener("click", () => {
+        currentCtx.setMonth(currentCtx.getMonth() + 1);
+        renderCalendar();
+    });
+
+    // Acción para enviar mensaje formateado a WhatsApp al confirmar cita
+    confirmBtn.addEventListener("click", () => {
+        if (selectedDayGlobal && selectedMonthGlobal && selectedHourGlobal) {
+            const phoneNumber = "525574888598"; 
+            const textMessage = `Hola, Dr. Diego Martínez. Me gustaría agendar una consulta médica de Traumatología para el día *${selectedDayGlobal} de ${selectedMonthGlobal} de 2026* en el horario de las *${selectedHourGlobal}*. Quedo atento a la confirmación.`;
+            const encodedText = encodeURIComponent(textMessage);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedText}`, '_blank');
+        }
+    });
+
+    renderCalendar();
+});
 </script>
+
 </body>
 </html>
